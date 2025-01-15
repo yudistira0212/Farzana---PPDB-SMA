@@ -109,7 +109,7 @@ class PendaftarController extends Controller
         setlocale(LC_TIME, 'id_ID');
         Carbon::setLocale('id');
 
-// Format tanggal dengan nama hari dan bulan dalam bahasa Indonesia
+        // Format tanggal dengan nama hari dan bulan dalam bahasa Indonesia
         $date = Carbon::now();
         // echo "Pada hari ini " . $date->formatLocalized('%A, %d %B %Y');
         $data = DB::table('calon_pesertas as d')
@@ -547,7 +547,7 @@ class PendaftarController extends Controller
                     return $photo;
                 })
                 ->addColumn('jalur', function ($row) {
-                    $jalur = $row->jalur ;
+                    $jalur = $row->jalur;
                     return $jalur;
                 })
                 ->addColumn('surat_pernyataan', function ($row) {
@@ -572,18 +572,74 @@ class PendaftarController extends Controller
                 ->make(true);
         }
     }
+    // public function delete_calon_regular($id)
+    // {
+    //     try {
+    //         $CalonPeserta = CalonPeserta::find($id);
+    //         $Siswa = Siswa::find($CalonPeserta->id_siswa);
+    //         if ($Siswa != null) {
+    //             $name = $Siswa->name;
+    //             $Siswa->delete($Siswa);
+    //         }
+    //         $CalonPeserta->delete($CalonPeserta);
+    //         return redirect()->back()->with(['success' => $name . ' berhasil di hapus']);
+    //     } catch (\Throwable $th) {
+    //         $message = join(" ", array_filter(explode(" ", preg_replace("/[^a-zA-Z.@]/", " ", $th->getMessage()))));
+    //         return redirect()->back()->with(['error' => 'Gagal menghapus, ' . $message]);
+    //     }
+    // }
+
     public function delete_calon_regular($id)
     {
         try {
+            // Temukan data calon peserta
             $CalonPeserta = CalonPeserta::find($id);
-            $Siswa = Siswa::find($CalonPeserta->id_siswa);
-            if ($Siswa != null) {
-                $name = $Siswa->name;
-                $Siswa->delete($Siswa);
+            if (!$CalonPeserta) {
+                return redirect()->back()->with(['error' => 'Data tidak ditemukan']);
             }
-            $CalonPeserta->delete($CalonPeserta);
-            return redirect()->back()->with(['success' => $name . ' berhasil di hapus']);
+
+            $path = 'assets/uploads/calon siswa/';
+            // Temukan data siswa terkait
+            $Siswa = Siswa::find($CalonPeserta->id_siswa);
+            $name = $Siswa ? $Siswa->name : 'Data';
+
+            // Hapus file terkait jika ada
+            if ($Siswa && $Siswa->photo && file_exists($path . $Siswa->photo)) {
+                unlink($path . $Siswa->photo); // Hapus file dari server
+            }
+            if ($Siswa && $Siswa->bukti_pembayaran && file_exists($path . $Siswa->bukti_pembayaran)) {
+                unlink($path . $Siswa->bukti_pembayaran); // Hapus file dari server
+            }
+            if ($Siswa && $Siswa->piagam && file_exists($path . $Siswa->piagam)) {
+                unlink($path . $Siswa->piagam); // Hapus file dari server
+            }
+            if ($Siswa && $Siswa->file_kk && file_exists($path . $Siswa->file_kk)) {
+                unlink($path . $Siswa->file_kk); // Hapus file dari server
+            }
+            if ($Siswa && $Siswa->file_ktp_ayah && file_exists($path . $Siswa->file_ktp_ayah)) {
+                unlink($path . $Siswa->file_ktp_ayah); // Hapus file dari server
+            }
+            if ($Siswa && $Siswa->file_ktp_ibu && file_exists($path . $Siswa->file_ktp_ibu)) {
+                unlink($path . $Siswa->file_ktp_ibu); // Hapus file dari server
+            }
+            if ($Siswa && $Siswa->file_ktp_wali && file_exists($path . $Siswa->file_ktp_wali)) {
+                unlink($path . $Siswa->file_ktp_wali); // Hapus file dari server
+            }
+            if ($Siswa && $Siswa->file_akta && file_exists($path . $Siswa->file_akta)) {
+                unlink($path . $Siswa->file_akta); // Hapus file dari server
+            }
+
+            // Hapus data siswa jika ditemukan
+            if ($Siswa) {
+                $Siswa->delete();
+            }
+
+            // Hapus data calon peserta
+            $CalonPeserta->delete();
+
+            return redirect()->back()->with(['success' => $name . ' berhasil dihapus']);
         } catch (\Throwable $th) {
+            // Tangkap pesan error dan tampilkan
             $message = join(" ", array_filter(explode(" ", preg_replace("/[^a-zA-Z.@]/", " ", $th->getMessage()))));
             return redirect()->back()->with(['error' => 'Gagal menghapus, ' . $message]);
         }

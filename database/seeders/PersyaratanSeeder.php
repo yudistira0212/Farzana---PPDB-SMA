@@ -16,17 +16,18 @@ class PersyaratanSeeder extends Seeder
     {
         // Persyaratan umum
         Persyaratan::create([
-            'name' => 'Beragama islam',
+            'name' => 'Beragama islam.',
             'number' => 1,
             'id_category' => 1,
             'sub_persyaratan' => '',
         ]);
         Persyaratan::create([
-            'name' => 'Umur tidak tidak lebih dari 15 tahun pada saat mendaftarkan diri',
+            'name' => 'Umur tidak lebih dari 15 tahun pada saat mendaftarkan diri.',
             'number' => 2,
             'id_category' => 1,
             'sub_persyaratan' => '',
         ]);
+
         // Persyaratan::create([
         //     'name' => 'Memiliki ijazah/STTB/SKHU dan Raport MTs/sederajat',
         //     'number' => 3,
@@ -127,13 +128,13 @@ class PersyaratanSeeder extends Seeder
         //     'sub_persyaratan' => '',
         // ]);
         Persyaratan::create([
-            'name' => 'Waktu pendaftaran di mulai pada hari Kamis, tanggal 16 januari 2025',
+            'name' => 'Waktu pendaftaran dibuka mulai pada tanggal 16 januari sampai dengan 09 maret 2025.',
             'number' => 1,
             'id_category' => 4,
             'sub_persyaratan' => '',
         ]);
         Persyaratan::create([
-            'name' => 'Pengumuman hasil jalur undangan pada hari selasa, 9 maret 2021',
+            'name' => 'Pengumuman jadwal assesment diagnostik dan wawanca siswa akan disampaikan melalui grup whatsapp calon peserta didik.',
             'number' => 2,
             'id_category' => 4,
             'sub_persyaratan' => '',
@@ -159,19 +160,19 @@ class PersyaratanSeeder extends Seeder
         // ]);
         // lain lain
         Persyaratan::create([
-            'name' => 'Format pengiriman data peserta jalur undangan terlampir yang dicontohkan panitia PPDB',
+            'name' => 'Pendaftar wajib mengisi dan mengupload berkas sesuai dengan dengan form pendaftaran secara lengkap dan benar.',
             'number' => 1,
             'id_category' => 6,
             'sub_persyaratan' => '',
         ]);
         Persyaratan::create([
-            'name' => 'Hal-hal lain yang belum jelas dapat ditanyakan pada panitia penerimaan peserta didik baru',
+            'name' => 'Biaya adminstrasi sekolah dapat dilakukan setelah ananda dinyatakan Lulus.',
             'number' => 2,
             'id_category' => 6,
             'sub_persyaratan' => '',
         ]);
         Persyaratan::create([
-            'name' => 'Biaya registrasi akan ditentukan oleh panitia setelah pengumuman kelulusan',
+            'name' => 'Hal-hal lain yang belum jelas dapat ditanyakan pada panitia penerimaan peserta didik baru melalui nomor admin sekolah.',
             'number' => 3,
             'id_category' => 6,
             'sub_persyaratan' => '',

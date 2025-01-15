@@ -50,16 +50,13 @@ class LandingController extends Controller
                 $data = null;
             } else {
                 $data = DB::table('calon_pesertas as cp')
-                    ->select(
-                        'cp.*',
-                        's.*'
-                    )
+                    ->select('cp.*', 's.*')
                     ->join('siswas as s', 's.id', 'cp.id_siswa')
-                    ->orWhere('s.nama_lengkap', 'like', '%' .  $_GET['pencarian'] . '%')
-                    ->orWhere('s.nisn', 'like', '%' .  $_GET['pencarian'] . '%')
-                    ->orWhere('s.no_kk', 'like', '%' .  $_GET['pencarian'] . '%')
-                    ->orWhere('cp.no_pendaftaran', 'like', '%' .  $_GET['pencarian'] . '%')
-                    ->orWhere('cp.no_peserta', 'like', '%' .  $_GET['pencarian'] . '%')
+                    ->orWhere('s.nama_lengkap', 'like', '%' . $_GET['pencarian'] . '%')
+                    ->orWhere('s.nisn', 'like', '%' . $_GET['pencarian'] . '%')
+                    ->orWhere('s.no_kk', 'like', '%' . $_GET['pencarian'] . '%')
+                    ->orWhere('cp.no_pendaftaran', 'like', '%' . $_GET['pencarian'] . '%')
+                    ->orWhere('cp.no_peserta', 'like', '%' . $_GET['pencarian'] . '%')
                     ->get();
             }
         } else {
@@ -72,67 +69,120 @@ class LandingController extends Controller
     {
         try {
             if ($request->name == null) {
-                return redirect()->back()->with(['error' => 'Gagal, nama lengkap masih kosong']);
-            } else if ($request->tempat_lahir == null) {
-                return redirect()->back()->with(['error' => 'Gagal, tempat lahir masih kosong']);
-            } else if ($request->tanggal_lahir == null) {
-                return redirect()->back()->with(['error' => 'Gagal, tanggal lahir masih kosong']);
-            } else if ($request->jenis_kelamin == null) {
-                return redirect()->back()->with(['error' => 'Gagal, jenis kelamin masih kosong']);
-            } else if ($request->telepon == null) {
-                return redirect()->back()->with(['error' => 'Gagal, telepon masih kosong']);
-            } else if ($request->alamat_sekarang == null) {
-                return redirect()->back()->with(['error' => 'Gagal, alamat masih kosong']);
-            }
-            else if ($request->no_kk == null) {
-                return redirect()->back()->with(['error' => 'Gagal, no kartu keluarga (KK) masih kosong']);
-            }
-            else if ($request->nama_ayah == null) {
-                return redirect()->back()->with(['error' => 'Gagal, nama ayah masih kosong']);
-            } else if ($request->pekerjaan_ayah == null) {
-                return redirect()->back()->with(['error' => 'Gagal, pekerjaan ayah masih kosong']);
-            } else if ($request->penghasilan_ayah == null) {
-                return redirect()->back()->with(['error' => 'Gagal, penghasilan ayah masih kosong']);
-            } else if ($request->nama_ibu == null) {
-                return redirect()->back()->with(['error' => 'Gagal, nama ibu masih kosong']);
-            } else if ($request->pekerjaan_ibu == null) {
-                return redirect()->back()->with(['error' => 'Gagal, pekerjaan ibu masih kosong']);
-            } else if ($request->penghasilan_ibu == null) {
-                return redirect()->back()->with(['error' => 'Gagal, penghasilan ibu masih kosong']);
-            }
-            else if ($request->telepon_ayah == null) {
-                return redirect()->back()->with(['error' => 'Gagal, nomor telepon ayah/ibu masih kosong']);
-            }
-            else if ($request->telepon_ibu == null) {
-                return redirect()->back()->with(['error' => 'Gagal, nomor telepon ayah/ibu masih kosong']);
-            }
-            else if ($request->asal_sekolah == null) {
-                return redirect()->back()->with(['error' => 'Gagal, asal sekolah masih kosong']);
-            } else if ($request->nisn == null) {
-                return redirect()->back()->with(['error' => 'Gagal, nisn masih kosong']);
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, nama lengkap masih kosong']);
+            } elseif ($request->tempat_lahir == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, tempat lahir masih kosong']);
+            } elseif ($request->tanggal_lahir == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, tanggal lahir masih kosong']);
+            } elseif ($request->jenis_kelamin == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, jenis kelamin masih kosong']);
+            } elseif ($request->telepon == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, telepon masih kosong']);
+            } elseif ($request->alamat_sekarang == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, alamat masih kosong']);
+            } elseif ($request->no_kk == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, no kartu keluarga (KK) masih kosong']);
+            } elseif ($request->nama_ayah == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, nama ayah masih kosong']);
+            } elseif ($request->pekerjaan_ayah == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, pekerjaan ayah masih kosong']);
+            } elseif ($request->penghasilan_ayah == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, penghasilan ayah masih kosong']);
+            } elseif ($request->nama_ibu == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, nama ibu masih kosong']);
+            } elseif ($request->pekerjaan_ibu == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, pekerjaan ibu masih kosong']);
+            } elseif ($request->penghasilan_ibu == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, penghasilan ibu masih kosong']);
+            } elseif ($request->telepon_ayah == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, nomor telepon ayah/ibu masih kosong']);
+            } elseif ($request->telepon_ibu == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, nomor telepon ayah/ibu masih kosong']);
+            } elseif ($request->asal_sekolah == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, asal sekolah masih kosong']);
+            } elseif ($request->nisn == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, nisn masih kosong']);
             }
             // else if ($request->jurusan == null) {
-            //     return redirect()->back()->with(['error' => 'Gagal, jurusan masih kosong']);
+            //     return redirect()->back() ->withInput() // Mengembalikan data input ke form->with(['error' => 'Gagal, jurusan masih kosong']);
             // }
-            else if ($request->jalur == null) {
-                return redirect()->back()->with(['error' => 'Gagal, jalur masih kosong']);
-            }
-            else if ($request->bukti_pembayaran == null) {
-                return redirect()->back()->with(['error' => 'Gagal, Bukti pembayaran masih kosong']);
+
+            elseif ($request->jalur == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, jalur masih kosong']);
+            } elseif ($request->bukti_pembayaran == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, Bukti pembayaran masih kosong']);
+            } elseif ($request->file_kk == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, File KK masih kosong']);
+            } elseif ($request->file_ktp_ayah == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, File KTP Ayah masih kosong']);
+            } elseif ($request->file_ktp_ibu == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, File KTP Ibu masih kosong']);
+            } elseif ($request->file_akta == null) {
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, File Akta Kelahiran masih kosong']);
             }
 
             // if ($request->ijazah) {
             // } else {
-            //     return redirect()->back()->with(['error' => 'Gagal, Ijazah masih kosong']);
+            //     return redirect()->back() ->withInput() // Mengembalikan data input ke form->with(['error' => 'Gagal, Ijazah masih kosong']);
             // }
+
             if ($request->photo) {
             } else {
-                return redirect()->back()->with(['error' => 'Gagal, Foto masih kosong']);
+                return redirect()
+                    ->back()->withInput() // Mengembalikan data input ke form
+                    ->with(['error' => 'Gagal, Foto masih kosong']);
             }
             $Siswa = Siswa::create([
                 'ijazah' => $request->ijazah,
                 'piagam' => $request->piagam,
-                'bukti_pembayaran' => $request->bukti_pembayaran,// baru di tambahkan
+                'bukti_pembayaran' => $request->bukti_pembayaran, // baru di tambahkan
                 'photo' => $request->file_foto,
                 'nama_lengkap' => $request->name,
                 'nik' => $request->nik, // baru di tambahkan
@@ -158,24 +208,24 @@ class LandingController extends Controller
                 'no_kk' => $request->no_kk,
 
                 'nama_ayah' => $request->nama_ayah,
-                'agama_ayah' => $request->agama_ayah,// baru di tambahkan
-                'kebutuhan_khusus_ayah' => $request->kebutuhan_khusus_ayah,// baru di tambahkan
+                'agama_ayah' => $request->agama_ayah, // baru di tambahkan
+                'kebutuhan_khusus_ayah' => $request->kebutuhan_khusus_ayah, // baru di tambahkan
                 'pekerjaan_ayah' => $request->pekerjaan_ayah,
                 'penghasilan_ayah' => $request->penghasilan_ayah, // baru di tambahkan
                 'pendidikan_terakhir_ayah' => $request->pendidikan_terakhir_ayah, // baru di tambahkan
                 'telepon_ayah' => $request->telepon_ayah,
 
                 'nama_ibu' => $request->nama_ibu,
-                'agama_ibu' => $request->agama_ibu,// baru di tambahkan
-                'kebutuhan_khusus_ibu' => $request->kebutuhan_khusus_ibu,// baru di tambahkan
+                'agama_ibu' => $request->agama_ibu, // baru di tambahkan
+                'kebutuhan_khusus_ibu' => $request->kebutuhan_khusus_ibu, // baru di tambahkan
                 'pekerjaan_ibu' => $request->pekerjaan_ibu,
                 'penghasilan_ibu' => $request->penghasilan_ibu, // baru di tambahkan
                 'pendidikan_terakhir_ibu' => $request->pendidikan_terakhir_ibu, // baru di tambahkan
                 'telepon_ibu' => $request->telepon_ibu,
 
                 'nama_wali' => $request->nama_wali,
-                'agama_wali' => $request->agama_wali,// baru di tambahkan
-                'kebutuhan_khusus_wali' => $request->kebutuhan_khusus_wali,// baru di tambahkan
+                'agama_wali' => $request->agama_wali, // baru di tambahkan
+                'kebutuhan_khusus_wali' => $request->kebutuhan_khusus_wali, // baru di tambahkan
                 'pekerjaan_wali' => $request->pekerjaan_wali,
                 'penghasilan_wali' => $request->penghasilan_wali, // baru di tambahkan
                 'pendidikan_terakhir_wali' => $request->pendidikan_terakhir_wali, // baru di tambahkan
@@ -187,17 +237,22 @@ class LandingController extends Controller
                 'nama_prestasi' => $request->nama_prestasi, // baru di tambahkan
                 'tahun_prestasi' => $request->tahun_prestasi, // baru di tambahkan
                 'Penyelenggaraan' => $request->Penyelenggaraan, // baru di tambahkan
+
+                //file
+                'file_kk' => $request->file_kk,
+                'file_ktp_ayah' => $request->file_ktp_ayah,
+                'file_ktp_ibu' => $request->file_ktp_ibu,
+                'file_ktp_wali' => $request->file_ktp_wali,
+                'file_akta' => $request->file_akta,
             ]);
-            $max_id =  DB::table('calon_pesertas as d')
-                ->select('d.*')
-                ->latest('no_peserta')->first();
+            $max_id = DB::table('calon_pesertas as d')->select('d.*')->latest('no_peserta')->first();
             if ($max_id == null) {
                 $max_id = '000001';
             } else {
                 $max_id = explode('-', $max_id->no_peserta);
-                $max_id = (int)$max_id[1] + 1;
+                $max_id = (int) $max_id[1] + 1;
             }
-            $number = sprintf("%05s", $max_id);
+            $number = sprintf('%05s', $max_id);
             $CalonPeserta = CalonPeserta::create([
                 'jalur' => $request->jalur,
                 'no_peserta' => 'SMPIT-' . $number,
@@ -234,21 +289,63 @@ class LandingController extends Controller
                     $Siswa->save();
                 }
             }
-            return redirect()->route('cek_status_pendaftaran')->with(['success' => 'Berhasil mengirim data']);
+            if ($request->file_kk != null) {
+                if ($request->hasFile('file_kk')) {
+                    $file = $request->file('file_kk');
+                    $filename = 'file_kk_' . $Siswa->id . '_' . $Siswa->nama_lengkap . '.' . $file->getClientOriginalExtension();
+                    $request->file('file_kk')->move('assets/uploads/calon siswa/', $filename);
+                    $Siswa->file_kk = $filename;
+                    $Siswa->save();
+                }
+            }
+            if ($request->file_ktp_ayah != null) {
+                if ($request->hasFile('file_ktp_ayah')) {
+                    $file = $request->file('file_ktp_ayah');
+                    $filename = 'file_ktp_ayah_' . $Siswa->id . '_' . $Siswa->nama_lengkap . '.' . $file->getClientOriginalExtension();
+                    $request->file('file_ktp_ayah')->move('assets/uploads/calon siswa/', $filename);
+                    $Siswa->file_ktp_ayah = $filename;
+                    $Siswa->save();
+                }
+            }
+            if ($request->file_ktp_ibu != null) {
+                if ($request->hasFile('file_ktp_ibu')) {
+                    $file = $request->file('file_ktp_ibu');
+                    $filename = 'file_ktp_ibu_' . $Siswa->id . '_' . $Siswa->nama_lengkap . '.' . $file->getClientOriginalExtension();
+                    $request->file('file_ktp_ibu')->move('assets/uploads/calon siswa/', $filename);
+                    $Siswa->file_ktp_ibu = $filename;
+                    $Siswa->save();
+                }
+            }
+            if ($request->file_ktp_wali != null) {
+                if ($request->hasFile('file_ktp_wali')) {
+                    $file = $request->file('file_ktp_wali');
+                    $filename = 'file_ktp_wali_' . $Siswa->id . '_' . $Siswa->nama_lengkap . '.' . $file->getClientOriginalExtension();
+                    $request->file('file_ktp_wali')->move('assets/uploads/calon siswa/', $filename);
+                    $Siswa->file_ktp_wali = $filename;
+                    $Siswa->save();
+                }
+            }
+            if ($request->file_akta != null) {
+                if ($request->hasFile('file_akta')) {
+                    $file = $request->file('file_akta');
+                    $filename = 'file_akta_' . $Siswa->id . '_' . $Siswa->nama_lengkap . '.' . $file->getClientOriginalExtension();
+                    $request->file('file_akta')->move('assets/uploads/calon siswa/', $filename);
+                    $Siswa->file_akta = $filename;
+                    $Siswa->save();
+                }
+            }
+            return redirect()
+                ->route('cek_status_pendaftaran')
+                ->with(['success' => 'Berhasil mengirim data']);
         } catch (\Throwable $th) {
-            return redirect()->back()->with(['error' => 'Gagal, Periksa kembali data yang anda kirim']);
+            return redirect()
+                ->back()->withInput()
+                ->with(['error' => 'Gagal, Periksa kembali data yang anda kirim']);
         }
     }
     public function print_kartu_peserta($nama_lengkap, $id)
     {
-        $data = DB::table('siswas as cp')
-            ->select(
-                's.*',
-                'cp.*'
-            )
-            ->join('calon_pesertas as s', 's.id_siswa', 'cp.id')
-            ->where('s.id_siswa', $id)
-            ->first();
+        $data = DB::table('siswas as cp')->select('s.*', 'cp.*')->join('calon_pesertas as s', 's.id_siswa', 'cp.id')->where('s.id_siswa', $id)->first();
         return view('user.print_kartu_peserta', compact('data'));
     }
 }

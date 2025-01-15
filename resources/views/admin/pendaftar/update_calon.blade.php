@@ -62,7 +62,7 @@
                     'Lamban Belajar',
                     'Kesulitan Belajar Khusus',
                     'Gangguan kemampuan komunikasi',
-                    ' Potensi Kecerdasan (Gifted)',
+                    'Potensi Kecerdasan (Gifted)',
                 ];
             @endphp
 

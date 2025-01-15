@@ -88,6 +88,11 @@ class Siswa extends Model
         'penghasilan_perbulan',
         'nomor_kss_kps',
         'nomor_pkh',
-        'nomor_kip'
+        'nomor_kip',
+        'file_ktp_ayah',
+        'file_ktp_ibu',
+        'file_ktp_wali',
+        'file_kk',
+        'file_akta',
     ];
 }

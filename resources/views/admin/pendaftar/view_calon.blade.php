@@ -274,42 +274,119 @@
                             <div class="d-flex">
                                 @if ($data->photo != null || $data->photo != '')
                                     <a download href="{{ asset('assets/uploads/calon siswa/' . $data->photo) }}"
-                                        target="_blank" class="float-left btn btn-inverse-info btn-print mr-2">
-                                        Download Foto
+                                        target="_blank" class="float-left btn btn-inverse-info btn-print m-2 flex ">
+                                        Foto
                                     </a>
                                 @else
                                     <div class="d-flex">
-                                        <button class="float-left btn btn-secondary btn-print mr-2" disabled>
-                                            Download Foto
+                                        <button class="float-left btn btn-secondary btn-print m-2" disabled>
+                                            Foto
                                         </button>
                                     </div>
                                 @endif
 
-                                @if ($data->bukti_pembayaran != null || $data->bukti_pembayaran != '')
-                                    <a download
-                                        href="{{ asset('assets/uploads/calon siswa/' . $data->bukti_pembayaran) }}"
-                                        target="_blank" class="float-left btn btn-inverse-success btn-print mr-2">
-                                        Download Bukti Pembayaran
-                                    </a>
-                                @else
-                                    <div class="d-flex">
-                                        <button class="float-left btn btn-secondary btn-print mr-2" disabled>
-                                            Download Bukti Pembayaran
-                                        </button>
-                                    </div>
-                                @endif
-                                @if ($data->ijazah != null || $data->ijazah != '')
+                                <div class="row">
+
+                                    @if ($data->bukti_pembayaran != null || $data->bukti_pembayaran != '')
+                                        <a download
+                                            href="{{ asset('assets/uploads/calon siswa/' . $data->bukti_pembayaran) }}"
+                                            target="_blank" class="float-left btn btn-inverse-success btn-print m-2">
+                                            Bukti Pembayaran
+                                        </a>
+                                    @else
+                                        <div class="d-flex">
+                                            <button class="float-left btn btn-secondary btn-print m-2" disabled>
+                                                Bukti Pembayaran
+                                            </button>
+                                        </div>
+                                    @endif
+
+                                    @if ($data->file_kk != null || $data->file_kk != '')
+                                        <a download href="{{ asset('assets/uploads/calon siswa/' . $data->file_kk) }}"
+                                            target="_blank" class="float-left btn btn-inverse-warning btn-print m-2">
+                                            Kartu Keluarga
+                                        </a>
+                                    @else
+                                        <div class="d-flex">
+                                            <button class="float-left btn btn-secondary btn-print m-2" disabled>
+                                                Kartu Keluarga
+                                            </button>
+                                        </div>
+                                    @endif
+                                </div>
+
+                                {{-- @if ($data->ijazah != null || $data->ijazah != '')
                                     <a download href="{{ asset('assets/uploads/calon siswa/' . $data->ijazah) }}"
                                         target="_blank" class="float-left btn btn-inverse-warning btn-print">
-                                        Download Ijazah
+                                         Ijazah
                                     </a>
                                 @else
                                     <div class="d-flex">
-                                        <button class="float-left btn btn-secondary btn-print mr-2" disabled>
-                                            Download Ijazah
+                                        <button class="float-left btn btn-secondary btn-print m-2" disabled>
+                                             Ijazah
                                         </button>
                                     </div>
-                                @endif
+                                @endif --}}
+
+                                <div class="row">
+                                    @if ($data->file_ktp_ayah != null || $data->file_ktp_ayah != '')
+                                        <a download
+                                            href="{{ asset('assets/uploads/calon siswa/' . $data->file_ktp_ayah) }}"
+                                            target="_blank" class="float-left btn btn-inverse-warning btn-print m-2">
+                                            KTP Ayah
+                                        </a>
+                                    @else
+                                        <div class="d-flex">
+                                            <button class="float-left btn btn-secondary btn-print m-2" disabled>
+                                                KTP Ayah
+                                            </button>
+                                        </div>
+                                    @endif
+                                    @if ($data->file_ktp_ibu != null || $data->file_ktp_ibu != '')
+                                        <a download
+                                            href="{{ asset('assets/uploads/calon siswa/' . $data->file_ktp_ibu) }}"
+                                            target="_blank" class="float-left btn btn-inverse-warning btn-print m-2">
+                                            KTP Ibu
+                                        </a>
+                                    @else
+                                        <div class="d-flex">
+                                            <button class="float-left btn btn-secondary btn-print m-2" disabled>
+                                                KTP Ibu
+                                            </button>
+                                        </div>
+                                    @endif
+                                </div>
+
+                                <div class="row">
+                                    @if ($data->file_akta != null || $data->file_akta != '')
+                                        <a download href="{{ asset('assets/uploads/calon siswa/' . $data->file_akta) }}"
+                                            target="_blank" class="float-left btn btn-inverse-warning btn-print m-2">
+                                            Akta Kelahiran
+                                        </a>
+                                    @else
+                                        <div class="d-flex">
+                                            <button class="float-left btn btn-secondary btn-print m-2" disabled>
+                                                Akta Kelahiran
+                                            </button>
+                                        </div>
+                                    @endif
+                                    @if ($data->file_ktp_wali != null || $data->file_ktp_wali != '')
+                                        <a download
+                                            href="{{ asset('assets/uploads/calon siswa/' . $data->file_ktp_wali) }}"
+                                            target="_blank" class="float-left btn btn-inverse-warning btn-print m-2">
+                                            KTP Wali
+                                        </a>
+                                    @else
+                                        <div class="d-flex">
+                                            <button class="float-left btn btn-secondary btn-print  m-2" disabled>
+                                                KTP Wali
+                                            </button>
+                                        </div>
+                                    @endif
+                                </div>
+
+
+
                             </div>
                         </div>
                         <div class="tab-pane fade" id="tempat_tinggal">
@@ -414,13 +491,13 @@
                                 <div class="d-flex">
                                     <a download href="{{ asset('assets/uploads/calon siswa/' . $data->piagam) }}"
                                         target="_blank" class="float-left btn btn-inverse-info btn-print mr-2">
-                                        Download Piagam
+                                        Piagam
                                     </a>
                                 </div>
                             @else
                                 <div class="d-flex">
                                     <button class="float-left btn btn-secondary btn-print mr-2" disabled>
-                                        Download Piagam
+                                        Piagam
                                     </button>
                                 </div>
                             @endif
